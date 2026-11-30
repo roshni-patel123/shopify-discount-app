@@ -1,0 +1,46 @@
+query DeliveryInput($includeCollectionIds: [ID!], $excludeCollectionIds: [ID!], $customerTagsUnion: [String!]) {
+  cart {
+    cost {
+      subtotalAmount {
+        amount
+      }
+    }
+    buyerIdentity {
+      customer {
+        id
+        hasTags(tags: $customerTagsUnion) {
+          tag
+          hasTag
+        }
+      }
+    }
+    deliveryGroups {
+      id
+      deliveryAddress {
+        countryCode
+      }
+    }
+    lines {
+      id
+      quantity
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          product {
+            id
+            vendor
+            inIncludeCollections: inAnyCollection(ids: $includeCollectionIds)
+            inExcludeCollections: inAnyCollection(ids: $excludeCollectionIds)
+          }
+        }
+      }
+    }
+  }
+  discount {
+    discountClasses
+    active: metafield(namespace: "migration", key: "active") {
+      value
+    }
+  }
+}

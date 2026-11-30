@@ -1,0 +1,34 @@
+# Learn more: https://shopify.dev/docs/apps/tools/cli/configuration
+# Production — Multi Conditions Discountss @ Render
+#   npx shopify app config use shopify.app.production.toml
+#   npx shopify app deploy --allow-updates --allow-deletes
+
+client_id = "83409730d5a2773ef7507371d3e83ea7"
+name = "Multi Conditions Discountss"
+handle = "multi-conditions-discountss"
+application_url = "https://condition-discount.onrender.com"
+embedded = true
+
+[access_scopes]
+scopes = "read_products,write_products,read_customers,read_discounts,write_discounts,write_metaobjects,write_metaobject_definitions"
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/uninstalled"
+  topics = [ "app/uninstalled" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/scopes_update"
+  topics = [ "app/scopes_update" ]
+
+[auth]
+redirect_urls = [
+  "https://condition-discount.onrender.com/auth/callback",
+  "https://condition-discount.onrender.com/auth/shopify/callback",
+  "https://condition-discount.onrender.com/api/auth/callback"
+]
+
+[build]
+automatically_update_urls_on_dev = false
